@@ -1,0 +1,109 @@
+/* APP SHELL — phone-width container */
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 0;
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+.app__shell {
+  width: 100%;
+  max-width: 420px;
+  height: calc(100vh - 64px);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* SLIDE ANIMATIONS */
+.app__shell--slide-in {
+  animation: slideInRight 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.app__shell--slide-out {
+  animation: slideOutRight 0.28s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+/* BODY (scrollable content area) */
+.app__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* SEARCH BAR ROW */
+.app__search {
+  margin-bottom: 4px;
+}
+
+/* TASK GROUPS */
+.app__groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* FLOATING ACTION BUTTON (FAB) */
+.app__fab {
+  position: absolute;
+  bottom: 28px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(26, 63, 163, 0.45);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+  z-index: 50;
+}
+
+.app__fab:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 8px 28px rgba(26, 63, 163, 0.55);
+  transform: scale(1.06);
+}
+
+.app__fab:active {
+  transform: scale(0.93);
+  animation: fabPop 0.2s ease;
+}
+
+/* RESPONSIVE: full-width on mobile */
+@media (max-width: 480px) {
+  .app {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .app__shell {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app__fab {
+    right: 20px;
+    bottom: 24px;
+  }
+}

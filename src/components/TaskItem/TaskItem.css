@@ -1,0 +1,153 @@
+.task-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 12px 14px 14px;
+  margin-bottom: 8px;
+  cursor: default;
+  overflow: hidden;
+  transition:
+    box-shadow var(--transition),
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.task-item:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Enter animation ---- */
+.task-item--new {
+  animation: taskSlideIn 0.4s ease forwards;
+}
+
+/* ---- Exit animation ---- */
+.task-item--deleting {
+  animation: taskFadeOut 0.35s ease forwards;
+  pointer-events: none;
+}
+
+/* ---- Hover state ---- */
+.task-item:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* AVATAR */
+.task-item__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--primary-light);
+  transition: margin-left var(--transition);
+}
+
+.task-item__avatar-letter {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* CONTENT */
+.task-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.task-item__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-item__description {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task-item__date {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* ACTION BUTTONS (hover-only) */
+.task-item__actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity var(--transition), transform var(--transition);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.task-item:hover .task-item__actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.task-item__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.task-item__action-btn:active {
+  transform: scale(0.9);
+}
+
+.task-item__action-btn--edit {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.task-item__action-btn--edit:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.task-item__action-btn--delete {
+  background-color: var(--red-light);
+  color: var(--red);
+}
+
+.task-item__action-btn--delete:hover {
+  background-color: var(--red);
+  color: #ffffff;
+}
